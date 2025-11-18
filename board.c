@@ -1,11 +1,8 @@
 #if 0
-int board_initBoard(void);
-int board_printBoardStatus(int pos);
-int board_getBoardCoin(int pos);
 int board_getSharkPosition(void);
 int board_stepShark(void);
-int board_getBoardStatus(void);
 #endif
+
 
 #define N_BOARD            20
 #define BOARDSTATUS_OK     1
@@ -31,7 +28,15 @@ void board_printBoardStatus(void)
              printf("O");
       }
       printf("|\n");
-      printf("--------------------------------------------------------------");
+      printf("--------------------------------------------------------------\n");
+      
+      printf("------------------------ BOARD COIN -------------------------");
+     for (i=0;i<N_BOARD;i++)
+     {
+         printf("|%i",board_coin[i]);
+      }
+      printf("|\n");
+      printf("--------------------------------------------------------------\n");
 }
 
 int board_getBoardStatus(int pos)
@@ -41,7 +46,9 @@ int board_getBoardStatus(int pos)
 
 int board_getBoardCoin(int pos)
 {
-    return board_coin[pos];
+    int coin = board_coin[pos];
+    board_coin[pos] = 0;
+    return coin;
 }
 
 void board_initBoard(void)
