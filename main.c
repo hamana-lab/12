@@ -17,6 +17,8 @@ int player_coin[N_PLAYER];
 int player_status[N_PLAYER];
 char player_statusString[3][MAXLENGTH] = {"LIVE","DIE", "END"};
 
+
+
 void printPlayerPosistion(int player)
 {
      int i;
@@ -67,6 +69,33 @@ void initplayer(void)
      }                            
 }
 
+int gmaeEnd(void)
+{
+    int i;
+    int flag_end = 1;
+    for(i=0;i<N_PLAYER;i++)
+     {
+       if (player_status[i] == PLAYERSTATUS_LIVE)
+          flag_end = 0;
+     }
+     
+     return flag_end;
+}
+
+void checkDie(void)
+{
+     int i;
+     for(i=0;i<N_PLAYER;i++)
+     {
+        if(board_getBoardStatus(player_position[i] == BOARDSTATUS_NOK))
+        {
+          player_status[i] = PLAYERSTATUS_DIE;
+          printf("So sad. %s died at posistion %i\n", 
+                     player_name[i], player_position[i]);
+        }
+     }
+}
+
 int rolldie(void)
 {
     return rand()%MAX_DIE +1;
@@ -77,7 +106,6 @@ int main(int argc, char *argv[])
   int cnt;
   int turn;
   int dum;
-  int coinResult;
   
   srand((unsigned)(time(NULL)));
   
@@ -95,13 +123,19 @@ int main(int argc, char *argv[])
   
   
   //step 2. turn play (do-while)
-  cnt = 0;
+  
   turn = 0;
-  coinResult = 0;
+  
   do{
       int die_result;
       
-
+      
+      if (player_status[turn] != PLAYERSTATUS_LIVE)
+      {
+         turn =(turn +1)%N_PLAYER;
+         continue;
+      } 
+      
      // 2-1. status printing
      board_printBoardStatus();
      
@@ -127,19 +161,26 @@ int main(int argc, char *argv[])
      printf("Die result : %i, %s moved to %i\n",
                  die_result, player_name, player_position[turn]);
      
-     #if 0
-     coinResult += board_getBoardCoin(pos);
-     printf("coin : %i\n", coinResult);
-     #endif
+     player_coin[turn] += board_getBoardCoin(player_position[turn]);
+     printf("Lucky! %s got %i coins \n", 
+                    player_name[turn], board_getBoardCoin(player_position[turn]));
+
 
      // 2-4. change turn, shark move
      //change turn
      turn = (turn + 1)%N_PLAYER;
      
      //shark move
+     if (turn == 0)
+     {
+        int shark_pos = board_stepShark();
+        printf("Shark moved to %i\n", shark_pos);
+        //check die
+        checkDie();       
+     }
      
-     cnt++;
-  }while(cnt <5); //game end condit.
+     
+  }while(gmaeEnd() == 0); //game end condit.
   
   //step 3. game end (winner printing)
   
