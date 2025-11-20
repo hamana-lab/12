@@ -2,11 +2,8 @@
 int board_getSharkPosition(void);
 int board_stepShark(void);
 #endif
+#include "board.h"
 
-
-#define N_BOARD            20
-#define BOARDSTATUS_OK     1
-#define BOARDSTATUS_NOK    0
 #define N_COINPOS          12
 #define MAX_COIN           4
 
@@ -18,7 +15,7 @@ void board_printBoardStatus(void)
 {
      int i;
      
-     printf("------------------------ BOARD STATUS ------------------------");
+     printf("------------------------ BOARD STATUS ------------------------\n");
      for (i=0;i<N_BOARD;i++)
      {
          printf("|");
@@ -30,7 +27,7 @@ void board_printBoardStatus(void)
       printf("|\n");
       printf("--------------------------------------------------------------\n");
       
-      printf("------------------------ BOARD COIN -------------------------");
+      printf("------------------------ BOARD COIN -------------------------\n");
      for (i=0;i<N_BOARD;i++)
      {
          printf("|%i",board_coin[i]);
